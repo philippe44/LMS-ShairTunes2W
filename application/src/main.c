@@ -34,7 +34,7 @@ static int 		sock_printf(int sock,...);
 static char*	sock_gets(int sock, char *str, int n);
 static void 	print_usage(void);
 
-const char *version = "1.9.17";
+const char *version = "1.9.18";
 
 static unsigned short cport, tport, ipc_port;
 static unsigned short port_base, port_range;
@@ -282,7 +282,7 @@ int main(int argc, char **argv) {
 				hex2bin(_aesiv, *++argv);
 				aesiv = _aesiv;
 			} else if (!strcasecmp(arg, "key")) {
-				hex2bin(aeskey, *++argv);
+				hex2bin(_aeskey, *++argv);
 				aeskey = _aeskey;
 			} else if (!strcasecmp(arg, "peer")) {
 				peer.s_addr = inet_addr(*++argv);
