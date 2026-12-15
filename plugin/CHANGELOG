@@ -28,6 +28,14 @@ note
 	- on FreeBSD, use cshrc instead of bashrc or launch bash before "sourcing"
 	- armv7 should be arm-linux-gnueabihf-thread-multi-64int, not armv7...
 
+1.9.18 
+ - fix stalled client in libraop raop_streamer
+ - send NULL for key and iv when there is no crypto
+ - update libraop
+ 
+1.9.17
+ - update libraop	
+
 1.9.16
  - fix crosstools regression
  

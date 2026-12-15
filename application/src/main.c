@@ -34,7 +34,7 @@ static int 		sock_printf(int sock,...);
 static char*	sock_gets(int sock, char *str, int n);
 static void 	print_usage(void);
 
-const char *version = "1.9.16";
+const char *version = "1.9.17";
 
 static unsigned short cport, tport, ipc_port;
 static unsigned short port_base, port_range;
@@ -179,7 +179,8 @@ static void sighandler(int signum) {
 
 /*----------------------------------------------------------------------------*/
 int main(int argc, char **argv) {
-	char aeskey[16] = "", aesiv[16] = "", *fmtp = NULL;
+	char _aeskey[16], _aesiv[16], *fmtp = NULL;
+	char* aeskey = NULL, * aesiv = NULL;
 	char *arg, *logfile = NULL, *latencies = "";
 	int ret = 0;
 	bool use_sync = false, drift = false;
@@ -278,9 +279,11 @@ int main(int argc, char **argv) {
 
 		while ( (arg = *++argv) != NULL ) {
 			if (!strcasecmp(arg, "iv")) {
-				hex2bin(aesiv, *++argv);
+				hex2bin(_aesiv, *++argv);
+				aesiv = _aesiv;
 			} else if (!strcasecmp(arg, "key")) {
 				hex2bin(aeskey, *++argv);
+				aeskey = _aeskey;
 			} else if (!strcasecmp(arg, "peer")) {
 				peer.s_addr = inet_addr(*++argv);
 			} else if (!strcasecmp(arg, "fmtp")) {

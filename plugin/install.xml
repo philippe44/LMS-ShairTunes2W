@@ -1,20 +1,20 @@
 <?xml version='1.0' standalone='yes'?>
 <extensions>
+  <playerMenu>RADIO</playerMenu>
+  <defaultState>enabled</defaultState>
+  <description>PLUGIN_SHAIRTUNES2_DESC</description>
+  <type>2</type>
   <icon></icon>
+  <homepageURL></homepageURL>
+  <name>PLUGIN_SHAIRTUNES2</name>
+  <version>1.9.18</version>
+  <module>Plugins::ShairTunes2W::Plugin</module>
   <targetApplication>
-    <maxVersion>*</maxVersion>
-    <id>Squeezecenter</id>
     <minVersion>7.7</minVersion>
+    <id>Squeezecenter</id>
+    <maxVersion>*</maxVersion>
   </targetApplication>
+  <email>philippe_44@outlook.com</email>
   <optionsURL>plugins/ShairTunes2W/settings/basic.html</optionsURL>
   <creator>Philippe</creator>
-  <version>1.9.16</version>
-  <name>PLUGIN_SHAIRTUNES2</name>
-  <description>PLUGIN_SHAIRTUNES2_DESC</description>
-  <homepageURL></homepageURL>
-  <email>philippe_44@outlook.com</email>
-  <defaultState>enabled</defaultState>
-  <playerMenu>RADIO</playerMenu>
-  <type>2</type>
-  <module>Plugins::ShairTunes2W::Plugin</module>
 </extensions>
